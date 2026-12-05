@@ -49,7 +49,13 @@ public class ApplicationConfig {
     }
 
     public String getDatabasePassword() {
-        return get("db.password", "");
+        String configured = get("db.password", "");
+        if (configured != null && !configured.isBlank()) {
+            return configured;
+        }
+
+        String envPassword = System.getenv("DB_PASSWORD");
+        return envPassword != null ? envPassword : "";
     }
 
     public String getDatabaseDriver() {

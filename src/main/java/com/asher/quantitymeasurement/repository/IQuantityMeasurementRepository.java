@@ -15,6 +15,13 @@ public interface IQuantityMeasurementRepository {
 
     List<QuantityMeasurementEntity> getMeasurementsByType(String measurementType);
 
+    default List<QuantityMeasurementEntity> getErroredMeasurements() {
+        return getAllMeasurements()
+                .stream()
+                .filter(QuantityMeasurementEntity::isError)
+                .toList();
+    }
+
     long getTotalCount();
 
     void deleteAll();
