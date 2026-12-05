@@ -1,31 +1,74 @@
 package com.asher.quantitymeasurement.entity;
 
 import com.asher.quantitymeasurement.IMeasurable;
+import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
+@Entity
+@Table(
+    name = "quantity_measurement_entity",
+    indexes = {
+        @Index(name = "idx_measurement_operation", columnList = "operation"),
+        @Index(name = "idx_measurement_type", columnList = "this_measurement_type")
+    }
+)
 public class QuantityMeasurementEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "this_value")
     private double thisValue;
+
+    @Column(name = "this_unit", length = 100)
     private String thisUnit;
+
+    @Column(name = "this_measurement_type", length = 100)
     private String thisMeasurementType;
 
+    @Column(name = "that_value")
     private double thatValue;
+
+    @Column(name = "that_unit", length = 100)
     private String thatUnit;
+
+    @Column(name = "that_measurement_type", length = 100)
     private String thatMeasurementType;
 
+    @Column(name = "operation", nullable = false, length = 50)
     private String operation;
 
+    @Column(name = "result_value")
     private double resultValue;
+
+    @Column(name = "result_unit", length = 100)
     private String resultUnit;
+
+    @Column(name = "result_measurement_type", length = 100)
     private String resultMeasurementType;
 
+    @Column(name = "result_string", length = 500)
     private String resultString;
 
+    @Column(name = "is_error", nullable = false)
     private boolean isError;
+
+    @Column(name = "error_message", length = 1000)
     private String errorMessage;
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    // Required by JPA.
+    protected QuantityMeasurementEntity() {
+    }
 
     public QuantityMeasurementEntity(
             QuantityModel<? extends IMeasurable> thisQuantity,
@@ -87,7 +130,7 @@ public class QuantityMeasurementEntity implements Serializable {
         this.isError = isError;
     }
 
-    // Constructor used when reconstructing database records.
+    // Retained for the existing JDBC repository.
     public QuantityMeasurementEntity(
             double thisValue,
             String thisUnit,
@@ -116,6 +159,14 @@ public class QuantityMeasurementEntity implements Serializable {
         this.resultString = resultString;
         this.isError = isError;
         this.errorMessage = errorMessage;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public double getThisValue() {

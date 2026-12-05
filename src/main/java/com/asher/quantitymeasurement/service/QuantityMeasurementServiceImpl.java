@@ -8,7 +8,8 @@ import com.asher.quantitymeasurement.entity.QuantityMeasurementEntity;
 import com.asher.quantitymeasurement.entity.QuantityModel;
 import com.asher.quantitymeasurement.exception.QuantityMeasurementException;
 import com.asher.quantitymeasurement.repository.IQuantityMeasurementRepository;
-
+import org.springframework.stereotype.Service;
+@Service
 public class QuantityMeasurementServiceImpl
         implements IQuantityMeasurementService {
 
